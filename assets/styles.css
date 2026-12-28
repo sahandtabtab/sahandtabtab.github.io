@@ -139,11 +139,14 @@ strong { font-weight: 600; }
 .resource-notes, .game-feature, .visualization, .community { padding-block: 2.5rem; border-top: 1px solid var(--line); }
 .resource-notes > h2, .game-feature h2, .visualization > h2 { font-size: 2rem; }
 .resource-notes > p { margin-bottom: .6rem; }
-.game-feature { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 3.5rem; align-items: center; padding-block: 1.5rem; }
+.game-feature { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 3.5rem; align-items: center; padding-block: 3.5rem; }
 .game-feature h2 { margin-bottom: .55rem; }
-.game-subtitle { font: 1.2rem/1.4 var(--serif); color: var(--muted); margin-bottom: 1.25rem; }
-.game-feature picture { width: min(100%, 26.25rem); justify-self: center; margin-block: -1rem; }
 .game-feature img { width: 100%; height: auto; display: block; }
+@media (min-width: 681px) {
+  /* The sphere spans 1/1.39 of the canvas. Let the copy set the row height. */
+  .game-feature picture { position: relative; align-self: stretch; }
+  .game-feature img { position: absolute; top: 50%; transform: translateY(-50%); height: 139%; object-fit: contain; }
+}
 .visualization-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3.5rem; margin: 0; padding: 0; list-style: none; }
 .visualization-tools h3, .community h2 { font-size: 1.45rem; margin-bottom: .6rem; }
 .visualization-tools p, .community p { margin: 0; font-size: .95rem; }
@@ -167,7 +170,7 @@ strong { font-weight: 600; }
 @media (max-width: 680px) {
   .notes-list { grid-template-columns: minmax(0, 1fr); }
   .game-feature, .visualization-tools { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .game-feature picture { max-width: 22rem; margin: 0; }
+  .game-feature picture { width: min(100%, 22rem); justify-self: center; }
   .resource-notes, .visualization, .game-feature { padding-block: 2rem; }
   .resource-notes > h2, .game-feature h2, .visualization > h2 { font-size: 1.7rem; }
   .site-footer nav { gap: .25rem 1rem; }
